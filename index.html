@@ -360,11 +360,29 @@
         </h2>
 
         <!-- Preprint 2026 : Memor -->
-        <article class="pub-card">
+        <article class="pub-card" onmouseover="memor_start()" onmouseout="memor_stop()">
           <div class="pub-thumb">
-            <video muted autoplay loop playsinline>
-              <source src="images/memor_teaser.mp4" type="video/mp4">
-            </video>
+            <div class="one">
+              <video muted autoplay loop playsinline>
+                <source src="images/memor_teaser.mp4" type="video/mp4">
+              </video>
+              <div class="two" id="memor_image">
+                <video muted autoplay loop playsinline>
+                  <source src="images/memor_meme.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <script type="text/javascript">
+              function memor_start() {
+                var el = document.getElementById('memor_image');
+                if (el) el.style.opacity = "1";
+              }
+              function memor_stop() {
+                var el = document.getElementById('memor_image');
+                if (el) el.style.opacity = "0";
+              }
+              memor_stop();
+            </script>
           </div>
           <div class="pub-body">
             <h3 class="pub-title">Memor: Scaling Flexible Memory Decoding for Spatial Intelligence</h3>
