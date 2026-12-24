@@ -192,6 +192,23 @@
 
       .pub-authors { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 2px; }
       .pub-authors .me { color: var(--accent); font-weight: 600; }
+      .pub-authors .more-btn {
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--text-muted);
+        background: var(--bg-warm);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 0 6px;
+        cursor: pointer;
+        transition: color 0.2s, border-color 0.2s, background 0.2s;
+      }
+      .pub-authors .more-btn:hover {
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-color: var(--accent-soft);
+      }
 
       .pub-venue { font-size: 12.5px; font-style: italic; color: var(--text-muted); margin-bottom: 8px; }
       .pub-venue strong { font-weight: 600; color: var(--body); }
@@ -385,7 +402,7 @@
           <div class="pub-body">
             <h3 class="pub-title">Memor: Scaling Flexible Memory Decoding for Spatial Intelligence</h3>
             <p class="pub-authors">
-              <a href="https://nik-v9.github.io/">Nikhil Keetha</a>, 6 more authors, <span class="me">Minsik Jeon</span>, 15 more authors, <a href="https://scholar.google.com/citations?user=CxbDDRMAAAAJ">Peter Kontschieder</a>
+              <a href="https://nik-v9.github.io/">Nikhil Keetha</a>, <span class="more-authors"><span class="more-list" hidden><a href="https://infinity1096.github.io/">Yuchen Zhang</a>, <a href="https://demuc.de/">Johannes Schönberger</a>, <a href="https://www.linkedin.com/in/duncan-zauss/">Duncan Zauss</a>, <a href="https://m.lopezantequera.com/">Manuel Lopez-Antequera</a>, <a href="https://meharkhurana03.github.io/">Mehar Khurana</a>, <a href="https://www.linkedin.com/in/darshil-jariwala/">Darshil Jariwala</a> </span><button type="button" class="more-btn" onclick="toggleAuthors(this)" data-short="6 more authors">6 more authors</button></span>, <span class="me">Minsik Jeon</span>, <span class="more-authors"><span class="more-list" hidden><a href="https://thelowesttype.github.io/">Saksham Sharma</a>, <a href="https://jaykarhade.github.io/">Jay Karhade</a>, <a href="https://oasisartisan.github.io/">Omar Alama</a>, <a href="https://scholar.google.com/citations?user=f-4YHeMAAAAJ">Lorenzo Bertoni</a>, <a href="https://lpanaf.github.io/">Linfei Pan</a>, <a href="https://www.linkedin.com/in/kevin-sheridan-7552b9106/">Kevin Sheridan</a>, <a href="https://kvuong2711.github.io/">Khiem Vuong</a>, <a href="https://jensenzhou.com/research/">Jensen Zhou</a>, <a href="https://richardt.name/">Christian Richardt</a>, <a href="https://phogzone.com/">Peter Hedman</a>, <a href="https://scholar.google.com/citations?user=484sccEAAAAJ">Samuel Rota Bulò</a>, <a href="https://shubhtuls.github.io/">Shubham Tulsiani</a>, <a href="https://theairlab.org/team/sebastian/">Sebastian Scherer</a>, <a href="https://theairlab.org/team/wenshan/">Wenshan Wang</a>, <a href="https://www.cs.cmu.edu/~deva/">Deva Ramanan</a> </span><button type="button" class="more-btn" onclick="toggleAuthors(this)" data-short="15 more authors">15 more authors</button></span>, <a href="https://scholar.google.com/citations?user=CxbDDRMAAAAJ">Peter Kontschieder</a>
             </p>
             <p class="pub-venue">Preprint, 2026</p>
             <div class="pub-links">
@@ -708,6 +725,14 @@
     </main>
 
     <script>
+      function toggleAuthors(btn) {
+        var list = btn.parentNode.querySelector('.more-list');
+        if (!list) return;
+        var open = !list.hidden;
+        list.hidden = open;
+        btn.textContent = open ? btn.getAttribute('data-short') : 'show less';
+      }
+
       function toggleTldr(btn) {
         var card = btn.closest('.pub-card');
         if (!card) return;
